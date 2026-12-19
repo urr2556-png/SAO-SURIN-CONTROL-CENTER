@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ศูนย์บริหารงาน สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #edf3fa;
+  color: #142943;
+}
+
+header {
+  background: linear-gradient(120deg,#081d3b,#164d80);
+  color: white;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 20px #0002;
+}
+
+header h1 {
+  font-size: 23px;
+  margin: 0;
+}
+
+header small {
+  color: #b8d9ff;
+  letter-spacing: 1px;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.stats {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  align-items: center;
+}
+
+.stat-box {
+  background: #ffffff15;
+  border: 1px solid #ffffff25;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  min-height: 85vh;
+}
+
+aside {
+  background: linear-gradient(180deg,#142f50,#091b35);
+  padding: 18px;
+  color: white;
+}
+
+aside h3 {
+  color: #91c8ff;
+  font-size: 15px;
+}
+
+aside a {
+  display: block;
+  color: #e7f2ff;
+  text-decoration: none;
+  padding: 15px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0;
+  transition: .25s;
+  border: 1px solid #ffffff12;
+}
+
+aside a:hover {
+  background: #31577f;
+  transform: translateX(4px);
+}
+
+main {
+  padding: 26px;
+  min-width: 0;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  background: linear-gradient(
+    120deg,#102b4e,#176c9b,#173f80
+  );
+  background-size: 200% 200%;
+  animation: gradientMove 12s ease infinite;
+  color: white;
+  border-radius: 24px;
+  padding: 30px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px #18345133;
+}
+
+.hero img {
+  width: 270px;
+  height: 370px;
+  object-fit: cover;
+  object-position: center 26%;
+  border-radius: 18px;
+  border: 3px solid #e8c46b;
+  box-shadow: 0 10px 30px #0004;
+}
+
+.hero h2 {
+  font-size: 32px;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.hero p {
+  line-height: 1.8;
+}
+
+.director-name {
+  font-size: 24px;
+  color: #ffe3a1;
+  font-weight: bold;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffffff20;
+  border: 1px solid #ffffff40;
+  border-radius: 30px;
+  padding: 10px 18px;
+  color: #d9eeff;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  margin: 30px 0 20px;
+  font-size: 25px;
+  border-left: 6px solid #167cbe;
+  padding-left: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,minmax(245px,1fr)
+  );
+  gap: 20px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 24px;
+  border-radius: 22px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 8px 20px #18345130;
+  transition: transform .25s,box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #ffffff15;
+  right: -65px;
+  top: -65px;
+  pointer-events: none;
+}
+
+.tile:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #18345150;
+}
+
+.tile .symbol {
+  font-size: 43px;
+}
+
+.tile strong {
+  font-size: 21px;
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.tile small {
+  margin-top: auto;
+  background: #0003;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.tile-number {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffffb0;
+}
+
+footer {
+  background: linear-gradient(120deg,#081d3b,#164d80);
+  color: white;
+  padding: 35px 20px;
+  line-height: 2;
+  text-align: center;
+}
+
+footer a {
+  color: #aee4ff;
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.footer-links a {
+  padding: 10px 18px;
+  background: #ffffff15;
+  border-radius: 10px;
+  border: 1px solid #ffffff25;
+}
+
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(
+    at top right,#167c9a,#10213d 65%
+  );
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: auto;
+}
+
+.login {
+  background: white;
+  padding: 35px;
+  border-radius: 26px;
+  width: min(450px,100%);
+  box-shadow: 0 20px 80px #0005;
+  text-align: center;
+}
+
+.login-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.lock-icon {
+  font-size: 45px;
+  margin: 10px;
+}
+
+.login h2 {
+  color: #153e70;
+}
+
+.login p {
+  line-height: 1.8;
+  color: #52657b;
+}
+
+.login input,
+.login button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font: inherit;
+  margin: 8px 0;
+}
+
+.login input {
+  border: 1px solid #aab9cb;
+  text-align: center;
+  font-size: 19px;
+}
+
+.login input:focus {
+  outline: 2px solid #268be0;
+}
+
+.login button,
+#logout {
+  background: linear-gradient(
+    120deg,#176c9b,#245ac4
+  );
+  color: white;
+  border: 0;
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+#msg {
+  color: #b42318;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@media(max-width: 760px) {
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    display: flex;
+    overflow: auto;
+    gap: 8px;
+  }
+
+  aside h3 {
+    display: none;
+  }
+
+  aside a {
+    min-width: 160px;
+  }
+
+  main {
+    padding: 14px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px;
+  }
+
+  .hero img {
+    width: min(280px,100%);
+    height: 370px;
+  }
+
+  .hero h2 {
+    font-size: 24px;
+  }
+
+  .director-name {
+    font-size: 20px;
+  }
+
+  .stats {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .tile {
+    padding: 16px;
+    min-height: 210px;
+  }
+
+  .tile strong {
+    font-size: 16px;
+  }
+
+  .tile .symbol {
+    font-size: 35px;
+  }
+
+  .tile small {
+    font-size: 11px;
+  }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================================= -->
+<!-- หน้าเข้าสู่ระบบ -->
+<!-- ================================= -->
+
+<div id="gate">
+
+  <form class="login" id="login">
+
+    <img
+      class="login-logo"
+      src="logo.png"
+      alt="โลโก้ สตง."
+      onerror="this.hidden=true"
+    >
+
+    <div class="lock-icon">🔐</div>
+
+    <h2>ศูนย์บริหารงานดิจิทัล</h2>
+
+    <p>
+      สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์
+      <br>
+      SAO SURIN MANAGEMENT CENTER
+    </p>
+
+    <input
+      id="pw"
+      type="password"
+      inputmode="numeric"
+      autocomplete="current-password"
+      placeholder="กรอกรหัสผ่าน"
+      required
+    >
+
+    <button id="enter" type="submit">
+      เข้าสู่ระบบ
+    </button>
+
+    <div id="msg" role="alert"></div>
+
+    <p style="font-size:12px">
+      สำหรับผู้ได้รับอนุญาตให้เข้าใช้งาน
+      <br>
+      กรอกรหัสผิดได้ไม่เกิน 3 ครั้ง
+    </p>
+
+  </form>
+
+</div>
+
+<!-- ================================= -->
+<!-- เว็บไซต์หลัก -->
+<!-- ================================= -->
+
+<div id="portal" hidden>
+
+<header>
+
+  <img
+    class="logo"
+    src="logo.png"
+    alt="โลโก้ สตง."
+    onerror="this.hidden=true"
+  >
+
+  <div>
+
+    <h1>
+      สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์
+    </h1>
+
+    <small>
+      SAO SURIN DIGITAL MANAGEMENT CENTER
+    </small>
+
+  </div>
+
+  <div class="stats">
+
+    <div class="stat-box">
+      🕒 วันและเวลา
+      <br>
+      <b id="clock">--:--:--</b>
+    </div>
+
+    <div class="stat-box">
+      🌡️ อุณหภูมิสุรินทร์
+      <br>
+      <b id="temp">กำลังโหลด</b>
+    </div>
+
+    <div class="stat-box">
+      👁️ การเข้าชมเครื่องนี้
+      <br>
+      <b id="visits">0</b> ครั้ง
+    </div>
+
+    <button id="logout">
+      🚪 ออกจากระบบ
+    </button>
+
+  </div>
+
+</header>
+
+<div class="layout">
+
+<!-- เมนูด้านซ้าย -->
+
+<aside id="nav">
+
+  <h3>เมนูบริหารจัดการ</h3>
+
+  <a href="#home">
+    🏠 หน้าหลัก
+  </a>
+
+</aside>
+
+<main id="home">
+
+<!-- ภาพและข้อมูลผู้อำนวยการ -->
+
+<section class="hero">
+
+  <div>
+
+    <span class="hero-tag">
+      SMART AUDIT • SMART MANAGEMENT
+    </span>
+
+    <h2>
+      ศูนย์ควบคุมและติดตาม
+      <br>
+      การบริหารงาน
+    </h2>
+
+    <p>
+      สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์
+      <br>
+      บริหารงานด้วยเทคโนโลยีและนวัตกรรม
+      <br>
+      เพื่อประสิทธิภาพการตรวจเงินแผ่นดิน
+    </p>
+
+    <hr style="border:0;border-top:1px solid #ffffff40">
+
+    <p class="director-name">
+      นายอภิภูธนเดชค์ อัครฆ์ธนเดชาณ์
+    </p>
+
+    <p>
+      ผู้อำนวยการสำนักตรวจเงินแผ่นดิน
+      <br>
+      จังหวัดสุรินทร์
+    </p>
+
+  </div>
+
+  <img
+    src="director.webp"
+    alt="ผู้อำนวยการสำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์"
+  >
+
+</section>
+
+<h2 class="section-title">
+  🚀 ระบบบริหารงานดิจิทัล 10 ระบบ
+</h2>
+
+<div class="cards" id="cards"></div>
+
+</main>
+
+</div>
+
+<!-- ================================= -->
+<!-- ส่วนท้ายเว็บไซต์ -->
+<!-- ================================= -->
+
+<footer>
+
+  <img
+    src="logo.png"
+    width="65"
+    alt="โลโก้ สตง."
+    onerror="this.hidden=true"
+  >
+
+  <h2>
+    สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์
+  </h2>
+
+  <p>
+    STATE AUDIT OFFICE OF THE KINGDOM OF THAILAND
+    <br>
+    SURIN PROVINCIAL OFFICE
+  </p>
+
+  <p>
+    ☎️ โทรศัพท์ : รอระบุเบอร์สำนักงาน
+    <br>
+    📧 อีเมล : รอระบุอีเมลสำนักงาน
+  </p>
+
+  <div class="footer-links">
+
+    <a
+      href="https://www.facebook.com/share/1QH6XbLY9i/?mibextid=wwXIfr"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Facebook สำนักงาน
+    </a>
+
+    <a
+      href="https://www.audit.go.th/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🌐 เว็บไซต์ สตง.
+    </a>
+
+    <a
+      href="https://sao-surin-center.hale-knoll-6624.chatgpt.site"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💡 ศูนย์นวัตกรรม
+    </a>
+
+  </div>
+
+  <hr style="border:0;border-top:1px solid #ffffff25">
+
+  <p>
+    © <span id="year"></span>
+    สำนักตรวจเงินแผ่นดินจังหวัดสุรินทร์
+    <br>
+    SAO SURIN DIGITAL MANAGEMENT CENTER
+  </p>
+
+</footer>
+
+</div>
+
+<script>
+
+// =================================
+// กำหนดรหัสผ่าน
+// =================================
+
+const PASSWORD = "0854394099";
+const MAX_ATTEMPTS = 3;
+const LOCK_MINUTES = 10;
+
+// =================================
+// รายการระบบบริหารงาน 10 ระบบ
+// =================================
+
+const systems = [
+
+  {
+    icon: "📊",
+    name: "ระบบติดตามแผนและผล",
+    url: "https://urr2556-png.github.io/SAO-SURIN-PLAN-TRACKER/",
+    color1: "#1748a8",
+    color2: "#0083ad"
+  },
+
+  {
+    icon: "📨",
+    name: "ระบบติดตามงานหนังสือและงานตามกำหนด",
+    url: "https://urr2556-png.github.io/SAO-SURIN-DEADLINE-TRACKER/",
+    color1: "#7134a5",
+    color2: "#b33a80"
+  },
+
+  {
+    icon: "🧾",
+    name: "ระบบติดตามงานตรวจสอบการเงิน",
+    url: "https://sites.google.com/view/sao-surin/%E0%B9%80%E0%B8%9E%E0%B8%A1%E0%B9%80%E0%B8%95%E0%B8%A1/%E0%B8%95%E0%B8%94%E0%B8%95%E0%B8%B2%E0%B8%A1%E0%B8%87%E0%B8%B2%E0%B8%99-fa?authuser=0",
+    color1: "#08745e",
+    color2: "#24934d"
+  },
+
+  {
+    icon: "🗂️",
+    name: "ระบบติดตามงานธุรการ",
+    url: "https://fox-j0lr8y.my.canva.site/ga-srn",
+    color1: "#a34b08",
+    color2: "#d17b14"
+  },
+
+  {
+    icon: "💰",
+    name: "ระบบควบคุมงบประมาณ",
+    url: "https://docs.google.com/spreadsheets/d/1QaufAdwS65XyHO1MGiufJzqj0mj2UQdbBErhRuBGAIo/edit?gid=467879331#gid=467879331",
+    color1: "#9b263f",
+    color2: "#dc5260"
+  },
+
+  {
+    icon: "🛣️",
+    name: "ระบบติดตามงานก่อสร้างถนน",
+    url: "https://urr2556-png.github.io/SAO-SURIN-ROAD-MAP/#top",
+    color1: "#34415e",
+    color2: "#637b98"
+  },
+
+  {
+    icon: "🏗️",
+    name: "ระบบติดตามงานก่อสร้างไม่ใช้ประโยชน์",
+    url: "https://urr2556-png.github.io/SAO-SURIN-MAP/",
+    color1: "#006b80",
+    color2: "#00a398"
+  },
+
+  {
+    icon: "🛡️",
+    name: "ระบบการจัดทำ Non-Audit",
+    url: "https://urr2556-png.github.io/non-audit-sao/",
+    color1: "#4932a2",
+    color2: "#7466dc"
+  },
+
+  {
+    icon: "📝",
+    name: "ระบบจัดทำรายงานการประชุมอัตโนมัติ",
+    url: "https://script.google.com/macros/s/AKfycbx_DJrUBdzH52K8EYwiUcUD-6WxTdz1o8g6wFFei0amZhRPKlQKGyHJ6k8aKVFJI421/exec",
+    color1: "#8c315e",
+    color2: "#bd557d"
+  },
+
+  {
+    icon: "💡",
+    name: "ศูนย์นวัตกรรมและให้คำปรึกษา",
+    url: "https://sao-surin-center.hale-knoll-6624.chatgpt.site",
+    color1: "#476b18",
+    color2: "#8b9c25"
+  }
+
+];
+
+// =================================
+// ระบบจัดเก็บข้อมูลในเบราว์เซอร์
+// =================================
+
+const $ = id => document.getElementById(id);
+
+const get = key =>
+  Number(localStorage.getItem(key) || 0);
+
+const set = (key,value) =>
+  localStorage.setItem(key,value);
+
+let initialized = false;
+
+// =================================
+// แสดงเว็บไซต์เมื่อรหัสผ่านถูกต้อง
+// =================================
+
+function showPortal() {
+
+  $("gate").hidden = true;
+  $("portal").hidden = false;
+
+  if (initialized) return;
+
+  initialized = true;
+
+  set("saoVisits",get("saoVisits") + 1);
+
+  $("visits").textContent =
+    get("saoVisits").toLocaleString("th-TH");
+
+  createMenus();
+
+  weather();
+
+}
+
+// =================================
+// สร้างเมนูด้านซ้ายและเมนูหลัก
+// =================================
+
+function createMenus() {
+
+  systems.forEach((system,index) => {
+
+    const card = document.createElement("a");
+
+    card.href = system.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.className = "tile";
+
+    card.style.background =
+      `linear-gradient(135deg,
+        ${system.color1},
+        ${system.color2})`;
+
+    card.innerHTML = `
+      <span class="tile-number">
+        ${String(index + 1).padStart(2,"0")}
+      </span>
+
+      <span class="symbol">
+        ${system.icon}
+      </span>
+
+      <strong>
+        ${system.name}
+      </strong>
+
+      <small id="count${index}">
+        👁️ เข้าใช้เครื่องนี้
+        ${get("saoClick" + index)} ครั้ง
+        ↗
+      </small>
+    `;
+
+    const nav = document.createElement("a");
+
+    nav.href = system.url;
+    nav.target = "_blank";
+    nav.rel = "noopener noreferrer";
+
+    nav.textContent =
+      system.icon + " " + system.name;
+
+    function countClick() {
+
+      const key = "saoClick" + index;
+
+      set(key,get(key) + 1);
+
+      $("count" + index).textContent =
+        "👁️ เข้าใช้เครื่องนี้ " +
+        get(key).toLocaleString("th-TH") +
+        " ครั้ง ↗";
+
+    }
+
+    card.addEventListener("click",countClick);
+    nav.addEventListener("click",countClick);
+
+    $("cards").appendChild(card);
+    $("nav").appendChild(nav);
+
+  });
+
+}
+
+// =================================
+// ตรวจสอบการระงับเข้าใช้งาน
+// =================================
+
+function checkLock() {
+
+  const remaining = Math.ceil(
+    (get("saoLock") - Date.now()) / 1000
+  );
+
+  $("enter").disabled = remaining > 0;
+  $("pw").disabled = remaining > 0;
+
+  if (remaining > 0) {
+
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    $("msg").textContent =
+      "กรอกรหัสผ่านผิดครบ 3 ครั้ง " +
+      "กรุณารอ " +
+      minutes + " นาที " +
+      seconds + " วินาที";
+
+  } else if (get("saoLock")) {
+
+    set("saoLock",0);
+    set("saoFails",0);
+
+    $("msg").textContent =
+      "สามารถกรอกรหัสผ่านใหม่ได้แล้ว";
+
+  }
+
+}
+
+// =================================
+// ตรวจสอบรหัสผ่าน
+// =================================
+
+$("login").addEventListener("submit",function(e) {
+
+  e.preventDefault();
+
+  if (get("saoLock") > Date.now()) {
+    checkLock();
+    return;
+  }
+
+  const password = $("pw").value;
+
+  if (password === PASSWORD) {
+
+    set("saoFails",0);
+
+    sessionStorage.setItem("saoAuth","1");
+
+    $("pw").value = "";
+
+    $("msg").textContent = "";
+
+    showPortal();
+
+  } else {
+
+    const failed = get("saoFails") + 1;
+
+    set("saoFails",failed);
+
+    $("pw").value = "";
+
+    if (failed >= MAX_ATTEMPTS) {
+
+      set(
+        "saoLock",
+        Date.now() + LOCK_MINUTES * 60 * 1000
+      );
+
+      checkLock();
+
+    } else {
+
+      $("msg").textContent =
+        "รหัสผ่านไม่ถูกต้อง เหลืออีก " +
+        (MAX_ATTEMPTS - failed) +
+        " ครั้ง";
+
+    }
+
+  }
+
+});
+
+// =================================
+// ออกจากระบบ
+// =================================
+
+$("logout").addEventListener("click",function() {
+
+  sessionStorage.removeItem("saoAuth");
+
+  location.reload();
+
+});
+
+// =================================
+// นาฬิกาเวลาประเทศไทย
+// =================================
+
+function clock() {
+
+  $("clock").textContent =
+    new Date().toLocaleString("th-TH",{
+      timeZone: "Asia/Bangkok",
+      dateStyle: "short",
+      timeStyle: "medium"
+    });
+
+}
+
+clock();
+
+setInterval(clock,1000);
+
+// =================================
+// อุณหภูมิจังหวัดสุรินทร์
+// =================================
+
+async function weather() {
+
+  try {
+
+    const response = await fetch(
+      "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=14.88" +
+      "&longitude=103.49" +
+      "&current=temperature_2m" +
+      "&timezone=Asia%2FBangkok"
+    );
+
+    if (!response.ok) {
+      throw new Error("Weather unavailable");
+    }
+
+    const data = await response.json();
+
+    $("temp").textContent =
+      data.current.temperature_2m + " °C";
+
+  } catch(error) {
+
+    $("temp").textContent =
+      "ไม่พร้อมใช้งาน";
+
+  }
+
+}
+
+setInterval(function() {
+
+  if (initialized) weather();
+
+},600000);
+
+// =================================
+// เริ่มต้นระบบ
+// =================================
+
+$("year").textContent =
+  new Date().getFullYear() + 543;
+
+checkLock();
+
+setInterval(checkLock,1000);
+
+if (sessionStorage.getItem("saoAuth") === "1") {
+
+  showPortal();
+
+}
+
+</script>
+
+</body>
+</html>
