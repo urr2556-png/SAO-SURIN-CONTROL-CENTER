@@ -1067,9 +1067,13 @@ checkLock();
 
 setInterval(checkLock,1000);
 
-if (sessionStorage.getItem("saoAuth") === "1") {
 
-  showPortal();
+sessionStorage.removeItem("saoAuth");
+
+document.getElementById("gate").hidden = false;
+document.getElementById("portal").hidden = true;
+
+checkLock();
 
 }
 
