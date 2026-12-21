@@ -605,7 +605,7 @@ button:disabled {
 </section>
 
 <h2 class="section-title">
-  🚀 ระบบบริหารงานดิจิทัล 10 ระบบ
+  🚀 ระบบบริหารงานดิจิทัล 12 ระบบ
 </h2>
 
 <div class="cards" id="cards"></div>
@@ -695,7 +695,7 @@ const MAX_ATTEMPTS = 3;
 const LOCK_MINUTES = 10;
 
 // =================================
-// รายการระบบบริหารงาน 10 ระบบ
+// รายการระบบบริหารงาน 12 ระบบ
 // =================================
 
 const systems = [
@@ -778,6 +778,20 @@ const systems = [
     url: "https://sao-surin-center.hale-knoll-6624.chatgpt.site",
     color1: "#476b18",
     color2: "#8b9c25"
+  },
+  {
+    icon: "🔍",
+    name: "ระบบสอบทานการเงิน (FA)",
+    url: "https://surin-fa-review.hale-knoll-6624.chatgpt.site/",
+    color1: "#087fba",
+    color2: "#1550a5"
+  },
+  {
+    icon: "📈",
+    name: "ระบบวิเคราะห์ข้อมูลขนาดใหญ่ (DA)",
+    url: "",
+    color1: "#b63f9b",
+    color2: "#6034bd"
   }
 
 ];
@@ -882,8 +896,22 @@ function createMenus() {
 
     }
 
-    card.addEventListener("click",countClick);
-    nav.addEventListener("click",countClick);
+    if (!system.url) {
+      card.href = nav.href = "#";
+      card.removeAttribute("target");
+      nav.removeAttribute("target");
+      card.querySelector("small").textContent = "🚧 อยู่ระหว่างพัฒนาระบบ";
+      nav.textContent += " (รอพัฒนา)";
+      const comingSoon = e => {
+        e.preventDefault();
+        alert("ระบบวิเคราะห์ข้อมูลขนาดใหญ่ (DA) อยู่ระหว่างพัฒนา");
+      };
+      card.addEventListener("click",comingSoon);
+      nav.addEventListener("click",comingSoon);
+    } else {
+      card.addEventListener("click",countClick);
+      nav.addEventListener("click",countClick);
+    }
 
     $("cards").appendChild(card);
     $("nav").appendChild(nav);
@@ -1067,14 +1095,15 @@ checkLock();
 
 setInterval(checkLock,1000);
 
-if (sessionStorage.getItem("saoAuth") === "1") {
 
-  showPortal();
+sessionStorage.removeItem("saoAuth");
 
-}
+document.getElementById("gate").hidden = false;
+document.getElementById("portal").hidden = true;
+
+checkLock();
 
 </script>
 
 </body>
 </html>
-
