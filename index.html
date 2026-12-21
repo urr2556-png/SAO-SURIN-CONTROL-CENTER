@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -433,6 +432,25 @@ button:disabled {
     transition: none !important;
   }
 }
+
+/* Website preview dashboard */
+.cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.tile {background:white!important;color:#142943;padding:0;min-height:0;border:1px solid #d8e2ed;border-radius:16px;}
+.preview {position:relative;aspect-ratio:16/9;background:#eaf1f8;overflow:hidden;display:grid;place-items:center;}
+.preview iframe {position:absolute;top:0;left:0;width:1280px;height:720px;border:0;transform-origin:top left;pointer-events:none;background:white;}
+.preview-fallback {text-align:center;padding:15px;color:#375575;line-height:1.6;}
+.preview-fallback span {display:block;font-size:38px;}
+.tile-number {z-index:2;top:8px;right:8px;background:#142943;color:white;padding:5px 9px;border-radius:8px;font-size:14px;}
+.tile-body {padding:14px;display:flex;flex-direction:column;flex:1;gap:8px;}
+.tile strong {font-size:17px;margin:0;line-height:1.5;}
+.tile small {background:#eef3f8;color:#375575;margin-top:auto;}
+.tile-status {font-size:12px;color:#08745e;}
+.tile-status.pending {color:#a34b08;}
+.tile-open {font-size:13px;font-weight:bold;color:#1550a5;}
+.preview-note {font-size:11px;color:#52657b;}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.cards{grid-template-columns:1fr;}}
+
 </style>
 </head>
 
@@ -481,7 +499,7 @@ button:disabled {
     <p style="font-size:12px">
       สำหรับผู้ได้รับอนุญาตให้เข้าใช้งาน
       <br>
-      กรอกรหัสผิดได้ไม่เกิน 3 ครั้ง
+      กรอกรหัสผิดได้ไม่เกิน 3 ครั้ง<br>ออกจากระบบอัตโนมัติเมื่อไม่ใช้งาน 10 นาที
     </p>
 
   </form>
@@ -809,6 +827,35 @@ const set = (key,value) =>
   localStorage.setItem(key,value);
 
 let initialized = false;
+const IDLE_MS = 10 * 60 * 1000;
+let lastActivity = 0;
+let previewObserver;
+function lockIdle() {
+  initialized = false;
+  sessionStorage.removeItem("saoAuth");
+  if (previewObserver) previewObserver.disconnect();
+  $("cards").replaceChildren();
+  $("nav").querySelectorAll("a:not([href='#home'])").forEach(a => a.remove());
+  $("portal").hidden = true;
+  $("gate").hidden = false;
+  $("pw").value = "";
+  $("msg").textContent = "ออกจากระบบอัตโนมัติ เนื่องจากไม่ได้ใช้งาน 10 นาที กรุณากรอกรหัสผ่านใหม่";
+  checkLock();
+}
+function checkIdle() {
+  if (initialized && Date.now() - lastActivity >= IDLE_MS) lockIdle();
+}
+function activity() {
+  if (!initialized) return;
+  checkIdle();
+  if (initialized) lastActivity = Date.now();
+}
+["pointermove","pointerdown","keydown","wheel","touchstart","scroll"].forEach(event =>
+  window.addEventListener(event,activity,{passive:true,capture:true}));
+setInterval(checkIdle,1000);
+document.addEventListener("visibilitychange",checkIdle);
+window.addEventListener("focus",checkIdle);
+
 
 // =================================
 // แสดงเว็บไซต์เมื่อรหัสผ่านถูกต้อง
@@ -822,6 +869,7 @@ function showPortal() {
   if (initialized) return;
 
   initialized = true;
+  lastActivity = Date.now();
 
   set("saoVisits",get("saoVisits") + 1);
 
@@ -839,6 +887,12 @@ function showPortal() {
 // =================================
 
 function createMenus() {
+  previewObserver = new ResizeObserver(entries => {
+    entries.forEach(({target}) => {
+      const frame = target.querySelector("iframe");
+      if (frame) frame.style.transform = `scale(${target.clientWidth/1280})`;
+    });
+  });
 
   systems.forEach((system,index) => {
 
@@ -849,30 +903,32 @@ function createMenus() {
     card.rel = "noopener noreferrer";
     card.className = "tile";
 
-    card.style.background =
-      `linear-gradient(135deg,
-        ${system.color1},
-        ${system.color2})`;
-
     card.innerHTML = `
-      <span class="tile-number">
-        ${String(index + 1).padStart(2,"0")}
-      </span>
-
-      <span class="symbol">
-        ${system.icon}
-      </span>
-
-      <strong>
-        ${system.name}
-      </strong>
-
-      <small id="count${index}">
-        👁️ เข้าใช้เครื่องนี้
-        ${get("saoClick" + index)} ครั้ง
-        ↗
-      </small>
-    `;
+      <div class="preview">
+        <div class="preview-fallback"><span>${system.icon}</span>${system.url ? "ตัวอย่างเว็บไซต์" : "อยู่ระหว่างพัฒนาระบบ"}</div>
+        <span class="tile-number">${String(index+1).padStart(2,"0")}</span>
+      </div>
+      <div class="tile-body">
+        <strong>${system.name}</strong>
+        <span class="tile-status ${system.url ? "" : "pending"}">${system.url ? "🔗 มีลิงก์เข้าสู่ระบบ" : "🟠 อยู่ระหว่างพัฒนา"}</span>
+        <small id="count${index}">👁️ เข้าใช้เครื่องนี้ ${get("saoClick"+index)} ครั้ง ↗</small>
+        <span class="tile-open">${system.url ? "เข้าสู่ระบบ ↗" : "รายละเอียดระบบ"}</span>
+        ${system.url ? '<span class="preview-note">หากตัวอย่างไม่แสดง ให้กดเข้าสู่ระบบโดยตรง</span>' : ''}
+      </div>`;
+    if (system.url) {
+      const preview = card.querySelector(".preview");
+      const frame = document.createElement("iframe");
+      frame.title = "ตัวอย่าง " + system.name;
+      frame.loading = "lazy";
+      frame.tabIndex = -1;
+      frame.setAttribute("aria-hidden","true");
+      frame.referrerPolicy = "no-referrer";
+      frame.src = system.url;
+      preview.appendChild(frame);
+      const resize = () => frame.style.transform = `scale(${preview.clientWidth/1280})`;
+      previewObserver.observe(preview);
+      resize();
+    }
 
     const nav = document.createElement("a");
 
@@ -883,7 +939,10 @@ function createMenus() {
     nav.textContent =
       system.icon + " " + system.name;
 
-    function countClick() {
+    function countClick(e) {
+      checkIdle();
+      if (!initialized) { e.preventDefault(); return; }
+      lastActivity = Date.now();
 
       const key = "saoClick" + index;
 
