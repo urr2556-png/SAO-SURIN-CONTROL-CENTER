@@ -434,7 +434,7 @@ button:disabled {
 }
 
 /* Website preview dashboard */
-.cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.cards {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .tile {background:white!important;color:#142943;padding:0;min-height:0;border:1px solid #d8e2ed;border-radius:16px;}
 .preview {position:relative;aspect-ratio:16/9;background:#eaf1f8;overflow:hidden;display:grid;place-items:center;}
 .preview iframe {position:absolute;top:0;left:0;width:1280px;height:720px;border:0;transform-origin:top left;pointer-events:none;background:white;}
@@ -442,13 +442,19 @@ button:disabled {
 .preview-fallback span {display:block;font-size:38px;}
 .tile-number {z-index:2;top:8px;right:8px;background:#142943;color:white;padding:5px 9px;border-radius:8px;font-size:14px;}
 .tile-body {padding:14px;display:flex;flex-direction:column;flex:1;gap:8px;}
-.tile strong {font-size:17px;margin:0;line-height:1.5;}
+.tile strong {font-size:16px;margin:0;line-height:1.5;}
 .tile small {background:#eef3f8;color:#375575;margin-top:auto;}
 .tile-status {font-size:12px;color:#08745e;}
 .tile-status.pending {color:#a34b08;}
 .tile-open {font-size:13px;font-weight:bold;color:#1550a5;}
-.preview-note {font-size:11px;color:#52657b;}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.preview-note {font-size:12px;color:#52657b;}
+.preview-fallback {width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#f0f6ff,#dce9f5);font-size:13px;}
+.preview-fallback b {font-size:15px;}
+.preview-fallback span {font-size:36px;}
+.preview-fallback em {font-style:normal;font-size:12px;}
+.tile::before {display:none;}
+@media(max-width:1150px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.cards{grid-template-columns:1fr;}}
 
 </style>
@@ -897,6 +903,7 @@ function createMenus() {
   systems.forEach((system,index) => {
 
     const card = document.createElement("a");
+    const livePreview = Boolean(system.url) && ![3,8,10].includes(index);
 
     card.href = system.url;
     card.target = "_blank";
@@ -905,7 +912,7 @@ function createMenus() {
 
     card.innerHTML = `
       <div class="preview">
-        <div class="preview-fallback"><span>${system.icon}</span>${system.url ? "ตัวอย่างเว็บไซต์" : "อยู่ระหว่างพัฒนาระบบ"}</div>
+        <div class="preview-fallback"><span>${system.icon}</span><b>${system.name}</b><em>${system.url ? (livePreview ? "กำลังโหลดตัวอย่างเว็บไซต์" : "เปิดเว็บไซต์โดยตรง ↗") : "อยู่ระหว่างพัฒนาระบบ"}</em></div>
         <span class="tile-number">${String(index+1).padStart(2,"0")}</span>
       </div>
       <div class="tile-body">
@@ -913,9 +920,9 @@ function createMenus() {
         <span class="tile-status ${system.url ? "" : "pending"}">${system.url ? "🔗 มีลิงก์เข้าสู่ระบบ" : "🟠 อยู่ระหว่างพัฒนา"}</span>
         <small id="count${index}">👁️ เข้าใช้เครื่องนี้ ${get("saoClick"+index)} ครั้ง ↗</small>
         <span class="tile-open">${system.url ? "เข้าสู่ระบบ ↗" : "รายละเอียดระบบ"}</span>
-        ${system.url ? '<span class="preview-note">หากตัวอย่างไม่แสดง ให้กดเข้าสู่ระบบโดยตรง</span>' : ''}
+        ${system.url ? `<span class="preview-note">${livePreview ? "ตัวอย่างเว็บสด • คลิกเพื่อเปิด" : "แสดงป้ายระบบแทนหน้าเว็บฝัง"}</span>` : ""}
       </div>`;
-    if (system.url) {
+    if (livePreview) {
       const preview = card.querySelector(".preview");
       const frame = document.createElement("iframe");
       frame.title = "ตัวอย่าง " + system.name;
